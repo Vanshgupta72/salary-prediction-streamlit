@@ -1,7 +1,6 @@
-import numpy as np 
+import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import seaborn as sns
 
 # load dataset
 df = pd.read_csv('data/Salary_dataset.csv')
@@ -13,7 +12,7 @@ df = pd.read_csv('data/Salary_dataset.csv')
 # print(df.info())
 # print(df.describe())
 
-# Basic inspection 
+# Basic inspection
 
 df = df.drop("Unnamed: 0",axis=1) # droping the useless column
 
@@ -28,7 +27,6 @@ X_train,X_test,y_train,y_test =  train_test_split(X,y,test_size=0.2,random_state
 
 
 # (i) Data Distribution (kinhi do ke beech ka )
-
 # plt.figure(figsize=(8,5))
 # plt.scatter(X,y)
 # plt.xlabel("Years of experiance")
@@ -36,25 +34,23 @@ X_train,X_test,y_train,y_test =  train_test_split(X,y,test_size=0.2,random_state
 # plt.title("Exp vs salary")
 
 
-# (ii)  Correlation
-
+# (ii) Correlation
 # plt.figure(figsize=(5,4))
-# sns.heatmap(
+# plt.heatmap(
 #     df.corr(numeric_only=True),
 #     annot=True,
 #     cmap = "Blues"
 # )
 
 # (iii) Data distribution (individual features ka)
-
 # df.hist(figsize=(8,4))
 
-# Model training 
+# Model training
 
-from sklearn.linear_model import LinearRegression 
-model =  LinearRegression()
+from sklearn.linear_model import LinearRegression
+model = LinearRegression()
 model.fit(X_train,y_train)
-predictions =  model.predict(X_test)
+predictions = model.predict(X_test)
 
 # Predictions
 
@@ -77,7 +73,7 @@ r2 = r2_score(y_test,y_pred)
 # print("RMSE :", rmse)
 # print("R² Score :", r2)
 
-# Model visualization 
+# Model visualization
 
 plt.figure(figsize=(8,5))
 
@@ -89,18 +85,14 @@ plt.title('Linear regression')
 plt.legend()
 
 # Model coefficients
-
-# print(model.coef_) # Slope 
+# print(model.coef_) # Slope
 # print(model.intercept_) # Intercepts
 
 # Manual prediction
-
 # salary = 5*model.coef_[0] + model.intercept_
-# print(salary)
 # print(model.predict([[5]]))
 
 # Hyperparameter tunning
-
 from sklearn.model_selection import GridSearchCV,RandomizedSearchCV
 
 params = {
@@ -136,8 +128,7 @@ joblib.dump(
     "models/salary_model.pkl"
 )
 
-# Load model 
-
+# Load model
 loaded_model = joblib.load(
     "models/salary_model.pkl"
 )
