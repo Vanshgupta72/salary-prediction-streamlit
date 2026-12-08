@@ -25,6 +25,22 @@ A small end-to-end machine-learning project that predicts a salary estimate from
     ├── requirements.txt
     └── README.md
 
+## Training and prediction workflow
+
+```mermaid
+flowchart TD
+    A[Salary CSV] --> B[Pandas data loading]
+    B --> C[Train / test split]
+    C --> D[Linear Regression]
+    D --> E[MAE, MSE, RMSE and R2]
+    D --> F[Save model with Joblib]
+    F --> G[Streamlit app]
+    G --> H[Years of experience input]
+    H --> I[Salary estimate]
+```
+
+This educational baseline uses one input feature: years of experience. Predictions should be interpreted within the limits of the supplied dataset.
+
 ## Setup (Windows PowerShell)
 
 From the repository root:
