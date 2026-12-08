@@ -1,5 +1,7 @@
 # Salary Prediction — Streamlit + Linear Regression
 
+[![CI](https://github.com/Vanshgupta72/salary-prediction-streamlit/actions/workflows/python-ci.yml/badge.svg)](https://github.com/Vanshgupta72/salary-prediction-streamlit/actions/workflows/python-ci.yml)
+
 A small end-to-end machine-learning project that predicts a salary estimate from **years of experience** and exposes the saved model through a Streamlit interface.
 
 ## What is included
