@@ -32,3 +32,15 @@ def test_streamlit_app_renders_and_predicts_salary():
     assert not app.exception
     assert len(app.success) == 1
     assert "Predicted Salary" in app.success[0].value
+
+
+def test_streamlit_app_loads_model_from_project_path_outside_repo_cwd(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    app = AppTest.from_file(str(ROOT / "app.py")).run()
+
+    assert not app.exception
+    assert len(app.number_input) == 1
+
+    app.button[0].click().run()
+    assert not app.exception
+    assert len(app.success) == 1
